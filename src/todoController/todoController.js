@@ -135,12 +135,12 @@ async function  updateTodo(req,res){
 async function createTodo(req,res){ 
           
      try{ 
-         let createTodo = await todo.create() ;
+         let createTodo = await todo.create(req.body) ;
            
           res.status(201).json({ 
-            success:true,
+             success:true,
+              data: createTodo,
              message:'new Todo created successfully...!',
-             data: todo
           })
           
      }catch(err){ 
